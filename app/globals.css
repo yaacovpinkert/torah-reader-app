@@ -2,22 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Specialized Hebrew fonts loaded from /public/fonts (added during M2 reader work). */
+@font-face {
+  font-family: "Taamey Frank CLM";
+  src: url("/fonts/TaameyFrankCLM-Medium.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Stam Ashkenaz CLM";
+  src: url("/fonts/StamAshkenazCLM-Medium.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* Warm parchment palette with a tekhelet (deep blue) accent */
+  --background: #faf8f3;
+  --foreground: #1c1917;
+  --muted: #f1ede4;
+  --muted-foreground: #6b6258;
+  --border: #e4ddd0;
+  --card: #ffffff;
+  --primary: #1e3a5f;
+  --primary-foreground: #f8fafc;
+  --accent: #b08537;
+  --accent-foreground: #ffffff;
+
+  /* Self-hosted via @fontsource (imported in app/layout.tsx) */
+  --font-sans: "Heebo", system-ui, sans-serif;
+  --font-serif: "Frank Ruhl Libre", Georgia, serif;
+
+  /* Font-family slots: STA"M & taamim fall back to a Hebrew serif until files load */
+  --font-stam: "Stam Ashkenaz CLM", var(--font-serif), serif;
+  --font-taamim: "Taamey Frank CLM", var(--font-serif), serif;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-feature-settings: "kern";
 }
 
 @layer utilities {
